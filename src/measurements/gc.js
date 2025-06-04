@@ -1,3 +1,5 @@
+import { toFixed } from "./tools";
+
 export default {
   label: "GC",
   name: {
@@ -10,7 +12,7 @@ export default {
   },
   unit: "μR/h",
   chartColor: "#e99152",
-  range: [10, 100, 1000],
+  range: [0, 10, 60, 100, 200],
   zones: [
     {
       value: 10,
@@ -50,6 +52,9 @@ export default {
         en: "Unacceptable",
         ru: "Неприемлемо"
       }
-    },
+    }
   ],
+  calculate: function (v) {
+    return toFixed(v);
+  }
 };
